@@ -99,13 +99,13 @@ run_day :: proc(
 		return "", "", false
 	}
 	switch {
-	case stage_one, test:
+	case stage_one && test:
 		expected = answers.one_test
-	case !stage_one, test:
+	case !stage_one && test:
 		expected = answers.two_test
-	case stage_one, !test:
+	case stage_one && !test:
 		expected = answers.one
-	case !stage_one, !test:
+	case !stage_one && !test:
 		expected = answers.two
 	}
 	return result, expected, result == expected
